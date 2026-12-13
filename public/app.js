@@ -30,7 +30,7 @@
     lungor: {
       namn: "lungorna", farg: "#f0b3ab",
       funktion: "Lungorna tar upp syre från luften du andas in och lämnar koldioxid när du andas ut.",
-      plats: "i bröstkorgen, ett på varje sida om hjärtat"
+      plats: "i bröstkorgen, en på varje sida om hjärtat"
     },
     hjärta: {
       namn: "hjärtat", farg: "#c8473c",
@@ -211,8 +211,8 @@
         '<path d="M530 286 q56 10 62 70 q6 56 -26 76 q-28 18 -40 -6 q-8 -18 -6 -66 q2 -54 10 -74z" fill="transparent" stroke="transparent" stroke-width="24"/>'
     },
     hjärta: {
-      syn: '<path d="M472 346 C472 326 446 320 440 340 C434 360 452 380 472 396 C492 380 510 360 504 340 C498 320 472 326 472 346z" fill="#c8473c" transform="translate(4 6)"/>',
-      hit: '<path d="M472 346 C472 326 446 320 440 340 C434 360 452 380 472 396 C492 380 510 360 504 340 C498 320 472 326 472 346z" fill="transparent" stroke="transparent" stroke-width="34" transform="translate(4 6)"/>'
+      syn: '<path d="M472 346 C472 326 446 320 440 340 C434 360 452 380 472 396 C492 380 510 360 504 340 C498 320 472 326 472 346z" fill="#c8473c" transform="translate(28 6)"/>',
+      hit: '<path d="M472 346 C472 326 446 320 440 340 C434 360 452 380 472 396 C492 380 510 360 504 340 C498 320 472 326 472 346z" fill="transparent" stroke="transparent" stroke-width="34" transform="translate(28 6)"/>'
     },
     matstrupe: {
       syn: '<path d="M500 268 v56 q0 44 34 62 l30 16" fill="none" stroke="#cf9a68" stroke-width="16" stroke-linecap="round"/>',
@@ -244,8 +244,10 @@
 
   function organRit() {
     var h = [], i, id, f;
-    for (i = 0; i < ORGAN_ID.length; i++) {
-      id = ORGAN_ID[i]; f = FORM[id];
+    /* the heart sits in the middle of the chest, in front of the gullet: draw the gullet first */
+    var ordning = ["hjärna", "lungor", "matstrupe", "hjärta", "lever", "magsäck", "tjocktarm", "tunntarm"];
+    for (i = 0; i < ordning.length; i++) {
+      id = ordning[i]; f = FORM[id];
       h.push('<g class="organ" data-id="' + id + '" role="button" tabindex="0" aria-label="' + ORG[id].namn + '">' +
         '<g class="syn">' + f.syn + '</g>' +
         '<g class="tryck" pointer-events="all">' + f.hit + '</g>' +
